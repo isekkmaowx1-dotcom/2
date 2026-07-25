@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Love Letter For You 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Caveat:wght@500;700&family=Poppins:wght@400;500;600&display=swap');
+
+:root{
+  --maroon: #7a1f2b;
+  --brick: #a3313f;
+  --blush: #f7e2e2;
+  --cream: #fdf6ee;
+  --pink-line: #e7b3ba;
+  --gold: #c9a15a;
+  --shadow: rgba(122,31,43,0.25);
+}
+
+*{ box-sizing: border-box; }
+
+html,body{
+  margin:0; padding:0;
+  min-height:100vh;
+  font-family:'Poppins', sans-serif;
+  background:#2b1013;
+  overflow-x:hidden;
+}
+
+.stage{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px 16px 90px;
+}
+
+.plaid-bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background-color: var(--cream);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(163,49,63,0.10) 0px, rgba(163,49,63,0.10) 2px, transparent 2px, transparent 40px),
+    repeating-linear-gradient(90deg, rgba(163,49,63,0.10) 0px, rgba(163,49,63,0.10) 2px, transparent 2px, transparent 40px),
+    repeating-linear-gradient(0deg, rgba(163,49,63,0.05) 0px, rgba(163,49,63,0.05) 20px, transparent 20px, transparent 40px),
+    repeating-linear-gradient(90deg, rgba(163,49,63,0.05) 0px, rgba(163,49,63,0.05) 20px, transparent 20px, transparent 40px);
+}
+
+/* ============== SLIDES ============== */
+.slide{
+  display:none;
+  width:100%;
+  max-width:520px;
+  background: var(--cream);
+  border:3px solid var(--maroon);
+  border-radius:18px;
+  padding:34px 26px 40px;
+  position:relative;
+  box-shadow: 0 18px 40px var(--shadow);
+  text-align:center;
+  animation: fadeSlide .55s ease;
+}
+.slide.active{ display:block; }
+
+@keyframes fadeSlide{
+  from{ opacity:0; transform: translateY(18px) scale(.98); }
+  to{ opacity:1; transform: translateY(0) scale(1); }
+}
+
+.slide::before{
+  content:"";
+  position:absolute; inset:8px;
+  border:1px dashed var(--pink-line);
+  border-radius:12px;
+  pointer-events:none;
+}
+
+/* ============== COVER SLIDE ============== */
+.script-title{
+  font-family:'Playfair Display', serif;
+  font-weight:700;
+  font-size:1.7rem;
+  color: var(--maroon);
+  margin: 10px 0 28px;
+  line-height:1.3;
+}
+
+.ribbon-decor{
+  position:absolute;
+  font-size:1.6rem;
+  opacity:.8;
+}
+.ribbon-decor.top-left{ top:14px; left:18px; }
+.ribbon-decor.top-right{ top:14px; right:18px; color: var(--gold); }
+
+.gift-row{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.gift-card{
+  background: var(--blush);
+  border:2px solid var(--brick);
+  border-radius:10px;
+  width:112px;
+  height:130px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 8px;
+  cursor:pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.gift-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 10px 18px var(--shadow);
+}
+.gift-yes{
+  background: var(--maroon);
+  color:#fff;
+  font-size:.75rem;
+  font-weight:600;
+  padding:3px 14px;
+  border-radius:14px;
+}
+.gift-icon{ font-size:2.6rem; }
+
+.hint-text{
+  color: var(--brick);
+  font-size:.85rem;
+  font-style:italic;
+  margin-top:6px;
+}
+.setup-hint{
+  color:#8a5a5f;
+  font-size:.78rem;
+  margin-top:18px;
+  border-top:1px dashed var(--pink-line);
+  padding-top:14px;
+}
+
+/* ============== NEXT / BACK BUTTONS ============== */
+.next-btn, .restart-btn{
+  margin-top:26px;
+  background: var(--maroon);
+  color:#fff;
+  border:none;
+  padding:10px 24px;
+  border-radius:20px;
+  font-family:'Poppins', sans-serif;
+  font-weight:600;
+  font-size:.9rem;
+  cursor:pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.next-btn:hover, .restart-btn:hover{
+  background: var(--brick);
+  transform: translateY(-2px);
+}
+
+/* ============== LETTER SLIDE ============== */
+.letter-layout{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+.letter-body{
+  font-family:'Caveat', cursive;
+  font-size:1.3rem;
+  line-height:1.6;
+  color:#3d2225;
+  text-align:left;
+  white-space:pre-line;
+}
+
+.photo-frame{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.photo-slot{
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  border:4px solid var(--maroon);
+  background: linear-gradient(135deg, #e9c9cd, #f4dede);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+}
+.photo-slot img{
+  width:100%; height:100%; object-fit:cover;
+}
+.photo-placeholder-text{
+  font-size:.78rem;
+  color:var(--brick);
+  text-align:center;
+  padding:6px;
+  font-weight:500;
+}
+
+.torn-heart .photo-slot.small{
+  width:150px; height:150px; border-radius:50% 50% 50% 4px;
+}
+.my-love-tag{
+  font-family:'Caveat', cursive;
+  font-size:1.4rem;
+  color: var(--maroon);
+  margin-top:6px;
+}
+
+/* ============== FLOWER SLIDE ============== */
+.flower-title{
+  font-family:'Playfair Display', serif;
+  color: var(--maroon);
+  letter-spacing:1px;
+  font-size:1.25rem;
+  margin-bottom:18px;
+}
+.flower-title.small-title{ font-size:1.5rem; font-family:'Caveat', cursive; }
+.flower-art{ font-size:5rem; margin:12px 0 20px; }
+.flower-caption{
+  font-family:'Caveat', cursive;
+  font-size:1.4rem;
+  color:#5b2a2f;
+}
+
+/* ============== CALENDAR SLIDE ============== */
+.calendar-layout{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:22px;
+}
+.calendar-box{
+  width:100%;
+  max-width:280px;
+  border:2px solid var(--maroon);
+  border-radius:10px;
+  overflow:hidden;
+  background:#fff;
+}
+.calendar-header{
+  background: var(--maroon);
+  color:#fff;
+  padding:8px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+.calendar-grid{
+  display:grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap:4px;
+  padding:10px;
+  font-size:.78rem;
+  color:#5b2a2f;
+}
+.calendar-grid .cal-cell{
+  padding:6px 0;
+  border-radius:50%;
+}
+.calendar-grid .cal-cell.marked{
+  background: var(--maroon);
+  color:#fff;
+  font-weight:700;
+}
+
+/* ============== HAPPY BIRTHDAY TITLE SLIDE ============== */
+.hb-frame{
+  position:relative;
+  padding:30px 10px;
+}
+.hb-title{
+  font-family:'Playfair Display', serif;
+  font-weight:900;
+  font-size:2.6rem;
+  color: var(--maroon);
+  line-height:1.05;
+  margin:0;
+}
+.hb-subtitle{
+  font-family:'Caveat', cursive;
+  font-size:1.5rem;
+  color:#5b2a2f;
+  margin-top:10px;
+}
+.deco-butterfly{ position:absolute; font-size:1.8rem; opacity:.85; }
+.deco-butterfly.left{ top:6px; left:6px; }
+.deco-butterfly.right{ bottom:6px; right:6px; }
+.deco-cherry{ position:absolute; top:10px; right:16px; font-size:1.6rem; }
+
+/* ============== CAKE SLIDE ============== */
+.cake-layout{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+.cake-art{ font-size:5.5rem; position:relative; }
+.cherry-topper{ position:absolute; top:-14px; right:6px; font-size:1.6rem; }
+
+.collage{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.photo-slot.polaroid{
+  width:96px; height:110px;
+  border-radius:4px;
+  border:6px solid #fff;
+  outline:1px solid var(--pink-line);
+  box-shadow: 0 6px 14px var(--shadow);
+  transform: rotate(-4deg);
+}
+.photo-slot.polaroid:nth-child(2){ transform: rotate(3deg); }
+.photo-slot.polaroid:nth-child(3){ transform: rotate(-2deg); }
+
+/* ============== ENVELOPE SLIDE ============== */
+.envelope{
+  width:220px;
+  height:150px;
+  margin:20px auto;
+  position:relative;
+  cursor:pointer;
+}
+.envelope-body{
+  position:absolute;
+  inset:0;
+  background: var(--blush);
+  border:2px solid var(--maroon);
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.envelope-flap{
+  position:absolute;
+  top:0; left:0; right:0;
+  height:0;
+  border-left:110px solid transparent;
+  border-right:110px solid transparent;
+  border-top:78px solid var(--maroon);
+  transform-origin: top;
+  transition: transform .5s ease;
+  z-index:2;
+}
+.envelope.opened .envelope-flap{
+  transform: rotateX(180deg);
+}
+.envelope-open-label{
+  background: var(--maroon);
+  color:#fff;
+  padding:6px 18px;
+  border-radius:14px;
+  font-size:.8rem;
+  font-weight:600;
+  letter-spacing:1px;
+}
+.final-note{
+  font-family:'Caveat', cursive;
+  font-size:1.3rem;
+  color:#5b2a2f;
+  max-width:380px;
+  margin:10px auto 0;
+  line-height:1.5;
+  display:none;
+  white-space:pre-line;
+}
+.final-note.show{ display:block; animation: fadeSlide .6s ease; }
+
+/* ============== TOMBOL MENGAMBANG ============== */
+.float-btn{
+  position:fixed;
+  top:16px;
+  width:46px; height:46px;
+  border-radius:50%;
+  border:2px solid var(--maroon);
+  background: var(--cream);
+  color: var(--maroon);
+  font-size:1.3rem;
+  cursor:pointer;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 6px 14px var(--shadow);
+  transition: transform .2s ease;
+}
+.float-btn:hover{ transform: scale(1.08); }
+.music-btn{ right:16px; }
+.music-btn.playing{ animation: pulse 1.4s infinite; }
+.edit-btn{ left:16px; }
+@keyframes pulse{
+  0%,100%{ box-shadow: 0 0 0 0 rgba(122,31,43,0.35); }
+  50%{ box-shadow: 0 0 0 8px rgba(122,31,43,0); }
+}
+
+/* ============== DOTS ============== */
+.dots{
+  position:fixed;
+  bottom:18px; left:0; right:0;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  z-index:10;
+}
+.dot{
+  width:8px; height:8px;
+  border-radius:50%;
+  background: rgba(122,31,43,0.3);
+  transition: background .2s ease, transform .2s ease;
+}
+.dot.active{
+  background: var(--maroon);
+  transform: scale(1.3);
+}
+
+/* ============== PANEL PENGATURAN ============== */
+.edit-overlay{
+  position:fixed;
+  inset:0;
+  background: rgba(20,6,8,0.55);
+  z-index:50;
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+}
+.edit-overlay.open{ display:flex; }
+
+.edit-panel{
+  width:100%;
+  max-width:560px;
+  max-height:88vh;
+  overflow-y:auto;
+  background: var(--cream);
+  border-radius:20px 20px 0 0;
+  padding:20px 20px 30px;
+  animation: slideUp .3s ease;
+}
+@keyframes slideUp{
+  from{ transform: translateY(30px); opacity:0; }
+  to{ transform: translateY(0); opacity:1; }
+}
+
+.edit-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:6px;
+}
+.edit-header h2{
+  font-family:'Playfair Display', serif;
+  color: var(--maroon);
+  margin:0;
+  font-size:1.3rem;
+}
+.close-btn{
+  background:none;
+  border:none;
+  font-size:1.3rem;
+  color: var(--maroon);
+  cursor:pointer;
+  padding:4px 8px;
+}
+
+.edit-note{
+  font-size:.78rem;
+  color:#8a5a5f;
+  background: var(--blush);
+  padding:8px 10px;
+  border-radius:8px;
+  margin:10px 0 16px;
+  line-height:1.4;
+}
+
+.edit-tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:16px;
+}
+.tab-btn{
+  flex:1;
+  padding:9px 0;
+  border:2px solid var(--maroon);
+  background:#fff;
+  color: var(--maroon);
+  border-radius:20px;
+  font-weight:600;
+  font-size:.85rem;
+  cursor:pointer;
+}
+.tab-btn.active{
+  background: var(--maroon);
+  color:#fff;
+}
+
+.tab-panel{ display:none; }
+.tab-panel.active{ display:block; animation: fadeSlide .3s ease; }
+
+.field-label{
+  display:block;
+  font-size:.82rem;
+  font-weight:600;
+  color: var(--maroon);
+  margin:14px 0 6px;
+}
+.text-input, .text-area{
+  width:100%;
+  border:1.5px solid var(--pink-line);
+  border-radius:8px;
+  padding:10px;
+  font-family:'Poppins', sans-serif;
+  font-size:.9rem;
+  color:#3d2225;
+  background:#fff;
+  resize: vertical;
+}
+.text-input:focus, .text-area:focus{
+  outline: none;
+  border-color: var(--maroon);
+}
+
+.save-btn, .reset-btn{
+  width:100%;
+  margin-top:18px;
+  background: var(--maroon);
+  color:#fff;
+  border:none;
+  padding:12px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:.9rem;
+  cursor:pointer;
+}
+.save-btn:hover{ background: var(--brick); }
+.reset-btn{
+  background:#fff;
+  color: var(--maroon);
+  border:1.5px solid var(--maroon);
+  margin-top:24px;
+}
+.reset-btn:hover{ background: var(--blush); }
+
+/* baris foto di tab Foto */
+.photo-row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px dashed var(--pink-line);
+}
+.photo-thumb{
+  width:58px; height:58px;
+  min-width:58px;
+  border-radius:10px;
+  background: var(--blush);
+  border:1.5px solid var(--pink-line);
+  background-size:cover;
+  background-position:center;
+}
+.photo-row-info p{
+  margin:0 0 8px;
+  font-size:.85rem;
+  color:#3d2225;
+  font-weight:500;
+}
+.photo-row-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.pick-btn{
+  background: var(--maroon);
+  color:#fff;
+  font-size:.78rem;
+  font-weight:600;
+  padding:7px 14px;
+  border-radius:16px;
+  cursor:pointer;
+  display:inline-block;
+}
+.pick-btn input{ display:none; }
+.remove-btn{
+  background:#fff;
+  color: var(--maroon);
+  border:1.5px solid var(--maroon);
+  font-size:.78rem;
+  font-weight:600;
+  padding:6px 14px;
+  border-radius:16px;
+  cursor:pointer;
+}
+
+.music-filename{
+  font-size:.85rem;
+  color:#5b2a2f;
+  margin:6px 0 14px;
+  font-style:italic;
+}
+
+/* ============== TOAST ============== */
+.toast{
+  position:fixed;
+  bottom:50px;
+  left:50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--maroon);
+  color:#fff;
+  padding:10px 20px;
+  border-radius:20px;
+  font-size:.85rem;
+  z-index:100;
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.toast.show{
+  opacity:1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width:420px){
+  .hb-title{ font-size:2.1rem; }
+  .gift-card{ width:96px; height:118px; }
+  .photo-slot{ width:140px; height:140px; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ===== MUSIK BACKGROUND ===== -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- ===== TOMBOL MENGAMBANG ===== -->
+  <button id="musicToggle" class="float-btn music-btn" aria-label="Putar atau jeda musik" title="Putar/Jeda musik">
+    <span id="musicIcon">♪</span>
+  </button>
+  <button id="editToggle" class="float-btn edit-btn" aria-label="Buka pengaturan" title="Ubah teks, foto & musik">
+    ⚙
+  </button>
+
+  <div class="stage">
+    <div class="plaid-bg"></div>
+
+    <!-- ================= SLIDE 0 : COVER / PILIH HADIAH ================= -->
+    <section class="slide active" data-slide="0">
+      <div class="ribbon-decor top-left">🎀</div>
+      <div class="ribbon-decor top-right">✦</div>
+      <h1 class="script-title">Do you want a<br>birthday gift?</h1>
+
+      <div class="gift-row">
+        <button class="gift-card" data-goto="1">
+          <span class="gift-yes">Yes</span>
+          <span class="gift-icon">🎂</span>
+        </button>
+        <button class="gift-card" data-goto="2">
+          <span class="gift-yes">Yes</span>
+          <span class="gift-icon">💐</span>
+        </button>
+        <button class="gift-card" data-goto="3">
+          <span class="gift-yes">Yes</span>
+          <span class="gift-icon">📷</span>
+        </button>
+      </div>
+
+      <p class="hint-text">Klik dan buka hadiah satu persatu</p>
+      <p class="setup-hint">Baru pertama kali buka? Tap tombol ⚙ di pojok atas untuk isi foto, musik, dan nama kalian dulu.</p>
+    </section>
+
+    <!-- ================= SLIDE 1 : SURAT CINTA ================= -->
+    <section class="slide" data-slide="1">
+      <div class="letter-layout">
+        <p class="letter-body" id="letterText"></p>
+        <div class="photo-frame heart-frame">
+          <div class="photo-slot" id="slot-couple" data-photo="couple">
+            <span class="photo-placeholder-text">Ganti dengan<br>foto kalian ❤</span>
+          </div>
+        </div>
+      </div>
+      <button class="next-btn" data-goto="4">Next Gift &gt;</button>
+    </section>
+
+    <!-- ================= SLIDE 2 : BUNGA ================= -->
+    <section class="slide" data-slide="2">
+      <h2 class="flower-title">BEAUTIFUL FLOWERS FOR YOU</h2>
+      <div class="flower-art">💐</div>
+      <p class="flower-caption">beautiful flowers but you are more beautiful</p>
+      <button class="next-btn" data-goto="0">&lt; Back</button>
+    </section>
+
+    <!-- ================= SLIDE 3 : KAMERA / KALENDER ================= -->
+    <section class="slide" data-slide="3">
+      <div class="calendar-layout">
+        <div class="calendar-box">
+          <div class="calendar-header" id="calMonthYear">June 2026</div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+        <div class="photo-frame torn-heart">
+          <div class="photo-slot small" id="slot-memory" data-photo="memory">
+            <span class="photo-placeholder-text">Foto<br>kenangan</span>
+          </div>
+          <span class="my-love-tag">My Love</span>
+        </div>
+      </div>
+      <button class="next-btn" data-goto="4">Next &gt;</button>
+    </section>
+
+    <!-- ================= SLIDE 4 : HAPPY BIRTHDAY TITLE ================= -->
+    <section class="slide" data-slide="4">
+      <div class="hb-frame">
+        <h1 class="hb-title">HAPPY<br>BIRTHDAY</h1>
+        <p class="hb-subtitle" id="partnerName">Sayangku Cintaku Bebee</p>
+        <span class="deco-butterfly left">🦋</span>
+        <span class="deco-butterfly right">🦋</span>
+        <span class="deco-cherry">🍒</span>
+      </div>
+      <button class="next-btn" data-goto="5">Next &gt;</button>
+    </section>
+
+    <!-- ================= SLIDE 5 : KUE ULANG TAHUN + FOTO ================= -->
+    <section class="slide" data-slide="5">
+      <h2 class="flower-title">BIRTHDAY CAKE FOR YOU</h2>
+      <div class="cake-layout">
+        <div class="cake-art">🎂<span class="cherry-topper">🍒🍒</span></div>
+        <div class="collage">
+          <div class="photo-slot polaroid" id="slot-p1" data-photo="p1"><span class="photo-placeholder-text">Foto 1</span></div>
+          <div class="photo-slot polaroid" id="slot-p2" data-photo="p2"><span class="photo-placeholder-text">Foto 2</span></div>
+          <div class="photo-slot polaroid" id="slot-p3" data-photo="p3"><span class="photo-placeholder-text">Foto 3</span></div>
+        </div>
+      </div>
+      <button class="next-btn" data-goto="6">Next &gt;</button>
+    </section>
+
+    <!-- ================= SLIDE 6 : AMPLOP PENUTUP ================= -->
+    <section class="slide" data-slide="6">
+      <h2 class="flower-title small-title">Cinta Untuk si Cwantik</h2>
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <span class="envelope-open-label">Open</span>
+        </div>
+      </div>
+      <p class="final-note" id="finalNote"></p>
+      <button class="restart-btn" data-goto="0">↺ Ulangi</button>
+    </section>
+
+  </div>
+
+  <div class="dots" id="dots"></div>
+
+  <!-- ================= PANEL PENGATURAN ================= -->
+  <div class="edit-overlay" id="editOverlay">
+    <div class="edit-panel">
+      <div class="edit-header">
+        <h2>Pengaturan ✎</h2>
+        <button class="close-btn" id="closeEdit" aria-label="Tutup">✕</button>
+      </div>
+
+      <p class="edit-note">
+        Foto &amp; musik disimpan langsung di browser HP ini (tidak diunggah ke internet).
+        Kalau kamu ganti browser atau hapus data browser, isinya akan kembali kosong.
+      </p>
+
+      <div class="edit-tabs">
+        <button class="tab-btn active" data-tab="teks">Teks</button>
+        <button class="tab-btn" data-tab="foto">Foto</button>
+        <button class="tab-btn" data-tab="musik">Musik</button>
+      </div>
+
+      <!-- TAB TEKS -->
+      <div class="tab-panel active" data-tab-panel="teks">
+        <label class="field-label">Nama panggilan pasangan</label>
+        <input type="text" id="inputName" class="text-input" placeholder="Sayangku Cintaku Bebee">
+
+        <label class="field-label">Isi surat cinta</label>
+        <textarea id="inputLetter" class="text-area" rows="8" placeholder="Tulis surat cinta kamu di sini..."></textarea>
+
+        <label class="field-label">Tanggal spesial (untuk halaman kalender)</label>
+        <input type="date" id="inputDate" class="text-input">
+
+        <label class="field-label">Pesan penutup (di dalam amplop)</label>
+        <textarea id="inputFinalNote" class="text-area" rows="4" placeholder="Selamat ulang tahun, sayangku..."></textarea>
+
+        <button class="save-btn" id="saveText">Simpan Teks</button>
+      </div>
+
+      <!-- TAB FOTO -->
+      <div class="tab-panel" data-tab-panel="foto">
+        <div class="photo-row" data-key="couple">
+          <div class="photo-thumb" id="thumb-couple"></div>
+          <div class="photo-row-info">
+            <p>Foto di surat cinta</p>
+            <div class="photo-row-actions">
+              <label class="pick-btn">Pilih Foto<input type="file" accept="image/*" data-key="couple" class="file-input"></label>
+              <button class="remove-btn" data-key="couple">Hapus</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-row" data-key="memory">
+          <div class="photo-thumb" id="thumb-memory"></div>
+          <div class="photo-row-info">
+            <p>Foto kenangan (halaman kalender)</p>
+            <div class="photo-row-actions">
+              <label class="pick-btn">Pilih Foto<input type="file" accept="image/*" data-key="memory" class="file-input"></label>
+              <button class="remove-btn" data-key="memory">Hapus</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-row" data-key="p1">
+          <div class="photo-thumb" id="thumb-p1"></div>
+          <div class="photo-row-info">
+            <p>Foto collage kue #1</p>
+            <div class="photo-row-actions">
+              <label class="pick-btn">Pilih Foto<input type="file" accept="image/*" data-key="p1" class="file-input"></label>
+              <button class="remove-btn" data-key="p1">Hapus</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-row" data-key="p2">
+          <div class="photo-thumb" id="thumb-p2"></div>
+          <div class="photo-row-info">
+            <p>Foto collage kue #2</p>
+            <div class="photo-row-actions">
+              <label class="pick-btn">Pilih Foto<input type="file" accept="image/*" data-key="p2" class="file-input"></label>
+              <button class="remove-btn" data-key="p2">Hapus</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-row" data-key="p3">
+          <div class="photo-thumb" id="thumb-p3"></div>
+          <div class="photo-row-info">
+            <p>Foto collage kue #3</p>
+            <div class="photo-row-actions">
+              <label class="pick-btn">Pilih Foto<input type="file" accept="image/*" data-key="p3" class="file-input"></label>
+              <button class="remove-btn" data-key="p3">Hapus</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB MUSIK -->
+      <div class="tab-panel" data-tab-panel="musik">
+        <p class="field-label">Musik latar</p>
+        <p class="music-filename" id="musicFilename">Belum ada musik dipilih</p>
+        <div class="photo-row-actions">
+          <label class="pick-btn">Pilih Musik (mp3)<input type="file" accept="audio/*" id="musicInput" class="file-input"></label>
+          <button class="remove-btn" id="removeMusic">Hapus</button>
+        </div>
+      </div>
+
+      <button class="reset-btn" id="resetAll">↺ Kembalikan ke Pengaturan Awal</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+/* =========================================================
+   ISI DEFAULT (dipakai kalau belum pernah diisi lewat panel ⚙)
+   ========================================================= */
+const DEFAULT_CONFIG = {
+  partnerName: "Sayangku Cintaku Bebee",
+  letterText:
+`Terima kasih sudah selalu ada untuk berjalan bersama, baik di hari
+yang menyenangkan maupun yang menantang. Aku belajar banyak hal
+tentang arti sabar, tulus, dan usaha yang nggak pernah putus.
+
+Ingat ya, apa pun yang terjadi di depan nanti, kamu nggak akan
+pernah sendirian. Aku akan selalu ada di sini, di barisan paling
+depan untuk mendukung dan mendoakanmu.
+
+Happy birthday, my love. I love you more than words can say.`,
+  specialDate: "2026-06-08",
+  finalNote:
+"Selamat ulang tahun, sayangku. Semoga setiap hari yang kamu jalani dipenuhi kebahagiaan sebesar rasa sayangku padamu. I love you more than words can say. 💗",
+};
+
+const CONFIG_KEY = "loveLetter_config_v1";
+const PHOTO_KEYS = ["couple", "memory", "p1", "p2", "p3"];
+
+/* =========================================================
+   PENYIMPANAN TEKS — pakai localStorage (ringan, cuma teks)
+   ========================================================= */
+function loadConfig() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CONFIG_KEY));
+    return { ...DEFAULT_CONFIG, ...(saved || {}) };
+  } catch (e) {
+    return { ...DEFAULT_CONFIG };
+  }
+}
+function saveConfig(config) {
+  localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+}
+
+/* =========================================================
+   PENYIMPANAN FOTO & MUSIK — pakai IndexedDB
+   (lebih besar kapasitasnya daripada localStorage,
+   cocok untuk simpan file foto/musik langsung di browser)
+   ========================================================= */
+const DB_NAME = "loveLetterDB";
+const STORE_NAME = "assets";
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      req.result.createObjectStore(STORE_NAME);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbSet(key, blob) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    tx.objectStore(STORE_NAME).put(blob, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function idbGet(key) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readonly");
+    const req = tx.objectStore(STORE_NAME).get(key);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbDelete(key) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    tx.objectStore(STORE_NAME).delete(key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function idbClearAll() {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    tx.objectStore(STORE_NAME).clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+/* =========================================================
+   TOAST NOTIFIKASI KECIL
+   ========================================================= */
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+function showToast(message) {
+  toastEl.textContent = message;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
+
+/* =========================================================
+   RENDER TEKS KE HALAMAN
+   ========================================================= */
+function renderTexts(config) {
+  document.getElementById("letterText").textContent = config.letterText;
+  document.getElementById("partnerName").textContent = config.partnerName;
+  document.getElementById("finalNote").textContent = config.finalNote;
+  renderCalendar(config.specialDate);
+}
+
+function renderCalendar(isoDate) {
+  const date = isoDate ? new Date(isoDate + "T00:00:00") : new Date(DEFAULT_CONFIG.specialDate + "T00:00:00");
+  const year = date.getFullYear();
+  const monthIndex = date.getMonth();
+  const markedDay = date.getDate();
+
+  const monthNames = ["January","February","March","April","May","June",
+    "July","August","September","October","November","December"];
+  document.getElementById("calMonthYear").textContent = `${monthNames[monthIndex]} ${year}`;
+
+  const grid = document.getElementById("calendarGrid");
+  grid.innerHTML = "";
+  ["S","M","T","W","T","F","S"].forEach((d) => {
+    const el = document.createElement("div");
+    el.textContent = d;
+    el.style.fontWeight = "700";
+    grid.appendChild(el);
+  });
+
+  const firstDay = new Date(year, monthIndex, 1).getDay();
+  const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+
+  for (let i = 0; i < firstDay; i++) grid.appendChild(document.createElement("div"));
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const cell = document.createElement("div");
+    cell.textContent = day;
+    cell.className = "cal-cell" + (day === markedDay ? " marked" : "");
+    grid.appendChild(cell);
+  }
+}
+
+/* =========================================================
+   RENDER FOTO KE SLOT + THUMBNAIL DI PANEL PENGATURAN
+   ========================================================= */
+const objectUrls = {}; // simpan URL supaya bisa di-revoke saat diganti
+
+async function renderPhoto(key) {
+  const blob = await idbGet(key);
+  const slot = document.getElementById(`slot-${key}`);
+  const thumb = document.getElementById(`thumb-${key}`);
+
+  if (objectUrls[key]) {
+    URL.revokeObjectURL(objectUrls[key]);
+    delete objectUrls[key];
+  }
+
+  if (blob) {
+    const url = URL.createObjectURL(blob);
+    objectUrls[key] = url;
+    if (slot) slot.innerHTML = `<img src="${url}" alt="">`;
+    if (thumb) thumb.style.backgroundImage = `url(${url})`;
+  } else {
+    if (slot) {
+      const placeholders = {
+        couple: "Ganti dengan<br>foto kalian ❤",
+        memory: "Foto<br>kenangan",
+        p1: "Foto 1", p2: "Foto 2", p3: "Foto 3",
+      };
+      slot.innerHTML = `<span class="photo-placeholder-text">${placeholders[key]}</span>`;
+    }
+    if (thumb) thumb.style.backgroundImage = "none";
+  }
+}
+
+async function renderAllPhotos() {
+  for (const key of PHOTO_KEYS) {
+    await renderPhoto(key);
+  }
+}
+
+/* =========================================================
+   RENDER MUSIK
+   ========================================================= */
+let musicObjectUrl = null;
+async function renderMusic() {
+  const blob = await idbGet("music");
+  const audio = document.getElementById("bgMusic");
+  const filenameEl = document.getElementById("musicFilename");
+
+  if (musicObjectUrl) {
+    URL.revokeObjectURL(musicObjectUrl);
+    musicObjectUrl = null;
+  }
+
+  if (blob) {
+    musicObjectUrl = URL.createObjectURL(blob);
+    audio.src = musicObjectUrl;
+    filenameEl.textContent = blob.name ? `Musik aktif: ${blob.name}` : "Musik aktif ✓";
+  } else {
+    audio.removeAttribute("src");
+    filenameEl.textContent = "Belum ada musik dipilih";
+  }
+}
+
+/* =========================================================
+   NAVIGASI SLIDE
+   ========================================================= */
+const slides = Array.from(document.querySelectorAll(".slide"));
+const dotsContainer = document.getElementById("dots");
+
+slides.forEach((_, i) => {
+  const dot = document.createElement("span");
+  dot.className = "dot" + (i === 0 ? " active" : "");
+  dotsContainer.appendChild(dot);
+});
+
+function goToSlide(index) {
+  slides.forEach((s) => s.classList.remove("active"));
+  const target = slides.find((s) => Number(s.dataset.slide) === index);
+  if (target) target.classList.add("active");
+  document.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === index));
+}
+
+document.querySelectorAll("[data-goto]").forEach((btn) => {
+  btn.addEventListener("click", () => goToSlide(Number(btn.dataset.goto)));
+});
+
+/* =========================================================
+   AMPLOP
+   ========================================================= */
+const envelope = document.getElementById("envelope");
+const finalNoteEl = document.getElementById("finalNote");
+envelope.addEventListener("click", () => {
+  envelope.classList.add("opened");
+  setTimeout(() => finalNoteEl.classList.add("show"), 350);
+});
+
+/* =========================================================
+   TOMBOL MUSIK PLAY/PAUSE
+   ========================================================= */
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicToggle");
+const musicIcon = document.getElementById("musicIcon");
+
+musicBtn.addEventListener("click", () => {
+  if (!music.src) {
+    showToast("Pilih musik dulu lewat tombol ⚙ ya");
+    return;
+  }
+  if (music.paused) {
+    music.play();
+    musicIcon.textContent = "❚❚";
+    musicBtn.classList.add("playing");
+  } else {
+    music.pause();
+    musicIcon.textContent = "♪";
+    musicBtn.classList.remove("playing");
+  }
+});
+
+/* =========================================================
+   PANEL PENGATURAN — buka/tutup
+   ========================================================= */
+const editOverlay = document.getElementById("editOverlay");
+const editToggle = document.getElementById("editToggle");
+const closeEdit = document.getElementById("closeEdit");
+
+function openEditPanel() {
+  const config = loadConfig();
+  document.getElementById("inputName").value = config.partnerName;
+  document.getElementById("inputLetter").value = config.letterText;
+  document.getElementById("inputDate").value = config.specialDate;
+  document.getElementById("inputFinalNote").value = config.finalNote;
+  editOverlay.classList.add("open");
+}
+editToggle.addEventListener("click", openEditPanel);
+closeEdit.addEventListener("click", () => editOverlay.classList.remove("open"));
+editOverlay.addEventListener("click", (e) => {
+  if (e.target === editOverlay) editOverlay.classList.remove("open");
+});
+
+/* tab switching di dalam panel */
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelector(`[data-tab-panel="${btn.dataset.tab}"]`).classList.add("active");
+  });
+});
+
+/* simpan teks */
+document.getElementById("saveText").addEventListener("click", () => {
+  const config = {
+    partnerName: document.getElementById("inputName").value.trim() || DEFAULT_CONFIG.partnerName,
+    letterText: document.getElementById("inputLetter").value.trim() || DEFAULT_CONFIG.letterText,
+    specialDate: document.getElementById("inputDate").value || DEFAULT_CONFIG.specialDate,
+    finalNote: document.getElementById("inputFinalNote").value.trim() || DEFAULT_CONFIG.finalNote,
+  };
+  saveConfig(config);
+  renderTexts(config);
+  showToast("Teks tersimpan ✓");
+});
+
+/* upload foto */
+document.querySelectorAll(".file-input[data-key]").forEach((input) => {
+  input.addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    const key = input.dataset.key;
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showToast("File harus berupa gambar ya");
+      return;
+    }
+    await idbSet(key, file);
+    await renderPhoto(key);
+    showToast("Foto tersimpan ✓");
+    input.value = "";
+  });
+});
+
+/* hapus foto */
+document.querySelectorAll(".remove-btn[data-key]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const key = btn.dataset.key;
+    await idbDelete(key);
+    await renderPhoto(key);
+    showToast("Foto dihapus");
+  });
+});
+
+/* upload musik */
+document.getElementById("musicInput").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("audio/")) {
+    showToast("File harus berupa audio ya");
+    return;
+  }
+  await idbSet("music", file);
+  await renderMusic();
+  showToast("Musik tersimpan ✓");
+  e.target.value = "";
+});
+
+/* hapus musik */
+document.getElementById("removeMusic").addEventListener("click", async () => {
+  await idbDelete("music");
+  music.pause();
+  musicIcon.textContent = "♪";
+  musicBtn.classList.remove("playing");
+  await renderMusic();
+  showToast("Musik dihapus");
+});
+
+/* reset semua ke pengaturan awal */
+document.getElementById("resetAll").addEventListener("click", async () => {
+  const sure = confirm("Kembalikan semua teks, foto, dan musik ke pengaturan awal? Tindakan ini tidak bisa dibatalkan.");
+  if (!sure) return;
+  localStorage.removeItem(CONFIG_KEY);
+  await idbClearAll();
+  renderTexts(loadConfig());
+  await renderAllPhotos();
+  await renderMusic();
+  editOverlay.classList.remove("open");
+  showToast("Berhasil dikembalikan ke pengaturan awal");
+});
+
+/* =========================================================
+   INISIALISASI SAAT HALAMAN DIBUKA
+   ========================================================= */
+(async function init() {
+  renderTexts(loadConfig());
+  await renderAllPhotos();
+  await renderMusic();
+})();
+
+</script>
+</body>
+</html>
